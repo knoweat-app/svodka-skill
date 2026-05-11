@@ -1,0 +1,24 @@
+[
+  {
+    "_comment": "Объект мониторинга — персона или организация. Поля tg/vk/max — username на каждой платформе. Пустая строка = платформа не отслеживается.",
+    "name":  "Иван Иванов",
+    "label": "Министр энергетики",
+    "tg":    "ivanov_official",
+    "vk":    "ivanov.official",
+    "max":   "ivanov_official"
+  },
+  {
+    "name":  "Пресс-служба Правительства",
+    "label": "Официальный канал",
+    "tg":    "government_press",
+    "vk":    "gov_press",
+    "max":   "gov_press"
+  },
+  {
+    "name":  "Объект только в Telegram",
+    "label": "Без VK и MAX",
+    "tg":    "only_telegram_channel",
+    "vk":    "",
+    "max":   ""
+  }
+]

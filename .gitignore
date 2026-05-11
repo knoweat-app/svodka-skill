@@ -1,0 +1,9 @@
+config.json
+subscribers.json
+tg_session.session
+tg_session.session-journal
+*.docx
+venv/
+__pycache__/
+*.pyc
+.env

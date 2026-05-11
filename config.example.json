@@ -1,0 +1,38 @@
+{
+  "_readme": "Скопируй этот файл в config.json и заполни значения. Ключи, начинающиеся с _ — комментарии, можно удалить.",
+
+  "_section_project": "── Проект ──────────────────────────────────────────",
+  "project_name":   "Мониторинг каналов",
+  "report_title":   "Анализ публикаций",
+  "report_prefix":  "Дайджест",
+
+  "_section_groq": "── Groq (суммаризация) ────────────────────────────",
+  "groq_api_key":          "gsk_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "groq_model_weekday":    "llama-3.3-70b-versatile",
+  "groq_model_weekend":    "llama-3.1-8b-instant",
+
+  "_section_tg": "── Telegram API (Telethon, чтение каналов) ──────────",
+  "_tg_api_hint": "Получить на https://my.telegram.org → API development tools",
+  "tg_api_id":   12345678,
+  "tg_api_hash": "0000000000000000000000000000000000000000",
+  "tg_session":  "./tg_session",
+
+  "_section_bot": "── Telegram Bot (рассылка отчётов) ─────────────────",
+  "_bot_hint": "Создать через @BotFather → /newbot",
+  "bot_token":    "1234567890:AABBCCDDEEFFaabbccddeeff0123456789",
+  "_admin_hint": "Твой Telegram user_id — узнать через @userinfobot",
+  "admin_chat_id": 123456789,
+
+  "_section_delivery": "── Рассылка ─────────────────────────────────────",
+  "recipients": ["@username1", "@username2"],
+
+  "_section_limits": "── Лимиты сбора ─────────────────────────────────",
+  "max_posts_weekday":    25,
+  "max_posts_weekend":    60,
+  "min_post_length":      30,
+  "timezone_offset_hours": 3,
+
+  "_section_vk": "── VK API (только для monitor_multi.py) ─────────────",
+  "_vk_hint": "Создать сервисный ключ: vk.com/editapp?act=create → Standalone → настройки → безопасность",
+  "vk_token": ""
+}
