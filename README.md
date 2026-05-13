@@ -29,10 +29,12 @@ Telegram-каналы / VK-страницы
 | **TG-only** | `scripts/monitor_tg.py` | Мониторинг списка публичных Telegram-каналов |
 | **Multi** | `scripts/monitor_multi.py` | Мониторинг персон/организаций с TG + VK |
 
-## Быстрый старт (через Claude Code)
+## Быстрый старт
+
+### Через Claude Code
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/svodka-skill
+git clone https://github.com/knoweat-app/svodka-skill
 cd svodka-skill
 bash install.sh
 claude    # или: открыть Claude Code в этой папке
@@ -45,7 +47,17 @@ claude    # или: открыть Claude Code в этой папке
 
 Skill проведёт тебя через всю настройку с объяснениями на каждом шаге.
 
-## Ручная установка (без Claude Code)
+### Через Codex CLI
+
+```bash
+git clone https://github.com/knoweat-app/svodka-skill
+cd svodka-skill
+codex    # или: codex "помоги настроить систему отчётов"
+```
+
+Codex читает `AGENTS.md` автоматически и проведёт через те же шаги настройки.
+
+## Ручная установка (без AI-ассистента)
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/svodka-skill

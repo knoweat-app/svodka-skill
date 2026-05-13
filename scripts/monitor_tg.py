@@ -15,9 +15,10 @@ monitor_tg.py — ежедневный дайджест публичных Teleg
   --weekend   период с пятницы 17:00 до воскресенья 18:00 (вместо «вчера 17:00»)
 """
 
-import asyncio, json, re, sys, time
+import asyncio, json, os, re, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import requests
 from docx import Document
@@ -60,6 +61,37 @@ TZ_OFFSET   = CFG.get("timezone_offset_hours", 3)
 CHANNELS_FILE = BASE_DIR / "channels.txt"
 
 _groq = Groq(api_key=GROQ_KEY)
+
+
+# ── Прокси ────────────────────────────────────────────────────────────────────
+def _setup_proxy():
+    """Настраивает прокси из конфига или env vars. Возвращает tuple для Telethon."""
+    proxy_url = CFG.get("proxy", {}).get("url", "")
+    env_proxy  = os.environ.get("HTTPS_PROXY") or os.environ.get("ALL_PROXY") or ""
+    active_url = env_proxy or proxy_url
+    if not active_url:
+        return None
+    if proxy_url and not env_proxy:
+        os.environ["HTTPS_PROXY"] = proxy_url
+        os.environ["HTTP_PROXY"]  = proxy_url
+    try:
+        import socks
+        p = urlparse(active_url)
+        if "socks5" in p.scheme:
+            ptype = socks.SOCKS5
+        elif "socks4" in p.scheme:
+            ptype = socks.SOCKS4
+        else:
+            ptype = socks.HTTP
+        port = p.port or (1080 if ptype != socks.HTTP else 8080)
+        if p.username:
+            return (ptype, p.hostname, port, True, p.username, p.password or "")
+        return (ptype, p.hostname, port)
+    except ImportError:
+        print("Предупреждение: PySocks не установлен — прокси для Telethon не работает.")
+        return None
+
+TG_PROXY = _setup_proxy()
 
 
 # ── Список каналов ────────────────────────────────────────────────────────────
@@ -303,7 +335,7 @@ async def main():
     print(f"Каналов: {len(handles)}")
 
     # Шаг 1: сбор постов через Telethon
-    tg = TelegramClient(TG_SESSION, TG_API_ID, TG_API_HASH)
+    tg = TelegramClient(TG_SESSION, TG_API_ID, TG_API_HASH, proxy=TG_PROXY)
     await tg.connect()
 
     channel_data = []
@@ -347,7 +379,7 @@ async def main():
         return
 
     # Переподключаемся только для отправки файла
-    tg = TelegramClient(TG_SESSION, TG_API_ID, TG_API_HASH)
+    tg = TelegramClient(TG_SESSION, TG_API_ID, TG_API_HASH, proxy=TG_PROXY)
     await tg.connect()
 
     caption = f"{REPORT_TITLE} от {date_str}"

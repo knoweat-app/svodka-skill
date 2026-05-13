@@ -34,5 +34,14 @@
 
   "_section_vk": "── VK API (только для monitor_multi.py) ─────────────",
   "_vk_hint": "Создать сервисный ключ: vk.com/editapp?act=create → Standalone → настройки → безопасность",
-  "vk_token": ""
+  "vk_token": "",
+
+  "_section_proxy": "── Прокси (опционально, для обхода блокировок) ──────",
+  "_proxy_hint1": "Нужен, если скрипт запускается на российском сервере/машине.",
+  "_proxy_hint2": "Поддерживаются схемы: socks5://, socks4://, http://",
+  "_proxy_hint3": "Альтернатива — переменные окружения HTTPS_PROXY / ALL_PROXY (приоритет выше).",
+  "_proxy_hint4": "Примеры: socks5://127.0.0.1:2080 (Hiddify/sing-box локально), socks5://user:pass@host:1080",
+  "proxy": {
+    "url": ""
+  }
 }
